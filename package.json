@@ -1,0 +1,44 @@
+{
+  "name": "equiphare",
+  "private": true,
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "packageManager": "pnpm@8.15.9",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "bootstrap": "pnpm install && pnpm --filter api prisma:generate && pnpm -r build",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "pnpm -r --if-present test",
+    "lint": "pnpm -r --if-present lint",
+    "migrate": "pnpm --filter api prisma:migrate",
+    "seed": "pnpm --filter api seed",
+    "start": "node apps/api/dist/main.js"
+  },
+  "pnpm": {
+    "overrides": {
+      "qs": "^6.17.2",
+      "body-parser": "^1.20.9",
+      "express": "^4.22.3",
+      "express>path-to-regexp": "0.1.13",
+      "multer": "^2.5.0",
+      "lodash": "^4.18.1",
+      "js-yaml": "^4.3.3",
+      "uuid": "^11.1.1",
+      "decode-uri-component": "^0.5.1",
+      "file-type": "^21.3.2",
+      "minio>stream-json": "^1.9.1"
+    }
+  },
+  "description": "EquipHire Management (EHM) — mining equipment rental management platform",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oszlan/ehm-public.git"
+  },
+  "homepage": "https://github.com/oszlan/ehm-public#readme",
+  "bugs": {
+    "url": "https://github.com/oszlan/ehm-public/issues"
+  }
+}

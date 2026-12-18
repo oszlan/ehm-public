@@ -1,0 +1,51 @@
+{
+  "name": "equiphare-launcher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "EquipHire Management 桌面启动器",
+  "main": "electron/main.js",
+  "author": "EquipHire Management Contributors",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "icon": "node scripts/build-icon.js",
+    "pack": "electron-builder --win dir",
+    "dist": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "25.1.8",
+    "jimp": "0.22.12"
+  },
+  "build": {
+    "appId": "com.equiphare.launcher",
+    "productName": "EquipHire Launcher",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "renderer/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "EquipHire-Launcher-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "EquipHire-Launcher-${version}.exe",
+      "requestExecutionLevel": "user"
+    }
+  }
+}

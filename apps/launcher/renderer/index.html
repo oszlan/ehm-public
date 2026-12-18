@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EquipHire Management 启动器</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar">
+      <div class="brand drag">
+        <img class="brand-mark" src="../assets/icon-64.png" alt="EHM" />
+        <div class="brand-text">
+          <strong>EquipHire Management</strong>
+          <span>LAUNCHER · 工程机械租赁管理</span>
+        </div>
+      </div>
+      <div class="titlebar-status drag">
+        <span id="topStatusDot" class="status-dot is-idle"></span>
+        <span id="topStatusText">正在读取服务状态</span>
+      </div>
+      <div class="window-actions">
+        <button class="icon-btn" id="btnMinimize" title="最小化到托盘" aria-label="最小化">
+          <svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg>
+        </button>
+        <button class="icon-btn" id="btnClose" title="关闭窗口并驻留托盘" aria-label="关闭">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-section-label">控制台</div>
+        <nav class="nav">
+          <button class="nav-item is-active" data-view="overview">
+            <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9Zm0 7h6v-4H4v4Zm10 0h6v-9h-6v9Zm0-16v4h6V4h-6Z" /></svg>
+            <span>服务总览</span>
+            <i class="nav-badge" id="navBadge">—</i>
+          </button>
+          <button class="nav-item" data-view="connection">
+            <svg viewBox="0 0 24 24"><path d="M12 3v4m0 10v4M3 12h4m10 0h4M5.6 5.6l2.8 2.8m7.2 7.2 2.8 2.8m0-12.8-2.8 2.8M8.4 15.6l-2.8 2.8" /><circle cx="12" cy="12" r="3.2" /></svg>
+            <span>连接设置</span>
+          </button>
+          <button class="nav-item" data-view="backup">
+            <svg viewBox="0 0 24 24"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H18a2 2 0 0 1 2 2v11.5a.5.5 0 0 1-.5.5H6.5A2.5 2.5 0 0 1 4 16.5v-9Z" /><path d="M7 5v14M10 8h7M10 12h7M10 16h4" /></svg>
+            <span>备份与还原</span>
+          </button>
+          <button class="nav-item" data-view="logs">
+            <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z" /><path d="M8 8h8M8 12h8M8 16h5" /></svg>
+            <span>运行日志</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+
+        <div class="sidebar-section-label">启动器</div>
+        <nav class="nav">
+          <button class="nav-item" data-view="settings">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.1A1.7 1.7 0 0 0 8.6 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.1A1.7 1.7 0 0 0 4.6 8.6a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.1A1.7 1.7 0 0 0 15.4 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9v.1a1.7 1.7 0 0 0 .6 1 1.7 1.7 0 0 0 1.1.4h.1v4h-.1a1.7 1.7 0 0 0-1.1.4 1.7 1.7 0 0 0-.6 1Z" /></svg>
+            <span>启动器设置</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="foot-brand"><img src="../assets/icon-32.png" alt="" /><span>EHM 启动器</span></div>
+          <span>v1.0.0 · 常驻托盘</span>
+        </div>
+      </aside>
+
+      <main class="main" id="main">
+        <section class="view is-active" data-panel="overview">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow">EHM CONTROL DECK</div>
+              <h1>服务总览</h1>
+              <p>启动、重启、停止与备份，集中在一个常驻面板里。关掉窗口不会中断服务。</p>
+            </div>
+            <div class="hero-summary" id="heroSummary">
+              <div class="hero-summary-top">
+                <span class="pulse" id="heroPulse"></span>
+                <span id="heroStateText">正在读取状态</span>
+              </div>
+              <strong id="heroStateCount">— / —</strong>
+              <span id="heroStateHint">正在连接本地服务</span>
+            </div>
+          </div>
+
+          <div class="actionbar">
+            <button class="btn btn-primary" id="btnStartAll">
+              <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z" /></svg>
+              启动全部服务
+            </button>
+            <button class="btn btn-secondary" id="btnRestartAll">
+              <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.34 5.66" /><path d="M20 4v7h-7" /></svg>
+              重启全部服务
+            </button>
+            <button class="btn btn-danger-ghost" id="btnStopAll">
+              <svg viewBox="0 0 24 24"><path d="M7 7h10v10H7z" /></svg>
+              停止全部服务
+            </button>
+            <div class="actionbar-meta" id="actionMeta">等待操作</div>
+          </div>
+
+          <div class="service-grid">
+            <article class="service-card" data-service="mysql">
+              <div class="service-head">
+                <div class="service-identity">
+                  <span class="service-icon icon-mysql">
+                    <svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v6c0 1.66 3.13 3 7 3s7-1.34 7-3V6" /><path d="M5 12v6c0 1.66 3.13 3 7 3s7-1.34 7-3v-6" /></svg>
+                  </span>
+                  <div><strong>MySQL 数据库</strong><span>业务数据与备份源</span></div>
+                </div>
+                <span class="status-pill" data-role="status">未知</span>
+              </div>
+              <div class="service-facts">
+                <div><span>端口</span><strong data-role="port">—</strong></div>
+                <div><span>进程</span><strong data-role="pid">—</strong></div>
+                <div><span>运行时长</span><strong data-role="uptime">—</strong></div>
+              </div>
+              <div class="service-note" data-role="note">等待检测</div>
+              <div class="service-actions">
+                <button class="btn btn-small" data-action="start">启动</button>
+                <button class="btn btn-small btn-danger-ghost" data-action="stop">停止</button>
+                <button class="link-btn" data-action="log">查看日志</button>
+              </div>
+            </article>
+
+            <article class="service-card" data-service="api">
+              <div class="service-head">
+                <div class="service-identity">
+                  <span class="service-icon icon-api">
+                    <svg viewBox="0 0 24 24"><path d="M4 7h16M4 17h16M7 4v16M17 4v16" /><circle cx="12" cy="12" r="2.4" /></svg>
+                  </span>
+                  <div><strong>EHM API</strong><span>后台、H5 与业务接口</span></div>
+                </div>
+                <span class="status-pill" data-role="status">未知</span>
+              </div>
+              <div class="service-facts">
+                <div><span>端口</span><strong data-role="port">—</strong></div>
+                <div><span>健康检查</span><strong data-role="pid">—</strong></div>
+                <div><span>运行时长</span><strong data-role="uptime">—</strong></div>
+              </div>
+              <div class="service-note" data-role="note">等待检测</div>
+              <div class="service-actions">
+                <button class="btn btn-small" data-action="start">启动</button>
+                <button class="btn btn-small btn-danger-ghost" data-action="stop">停止</button>
+                <button class="link-btn" data-action="log">查看日志</button>
+              </div>
+            </article>
+
+            <article class="service-card" data-service="tunnel">
+              <div class="service-head">
+                <div class="service-identity">
+                  <span class="service-icon icon-tunnel">
+                    <svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 0 1 16 0" /><path d="M8 18a4 4 0 0 1 8 0" /><circle cx="12" cy="18" r="1" /><path d="M12 3v5" /></svg>
+                  </span>
+                  <div><strong>公网隧道</strong><span>Cloudflare 临时访问</span></div>
+                </div>
+                <span class="status-pill" data-role="status">未知</span>
+              </div>
+              <div class="service-facts">
+                <div><span>状态</span><strong data-role="port">—</strong></div>
+                <div><span>公网地址</span><strong data-role="pid">—</strong></div>
+                <div><span>运行时长</span><strong data-role="uptime">—</strong></div>
+              </div>
+              <div class="service-note" data-role="note">等待检测</div>
+              <div class="service-actions">
+                <button class="btn btn-small" data-action="start">启动</button>
+                <button class="btn btn-small btn-danger-ghost" data-action="stop">停止</button>
+                <button class="link-btn" data-action="log">查看日志</button>
+              </div>
+            </article>
+          </div>
+
+          <div class="split-grid">
+            <section class="panel">
+              <div class="panel-head">
+                <div><span class="panel-kicker">ACCESS</span><h2>访问入口</h2></div>
+                <span class="panel-hint">同一局域网可直接访问</span>
+              </div>
+              <div class="access-list" id="accessList"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-head">
+                <div><span class="panel-kicker">QUICK ACTIONS</span><h2>常用操作</h2></div>
+              </div>
+              <div class="quick-list">
+                <button class="quick-row" id="btnQuickBackup">
+                  <span class="quick-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z" /><path d="M8 8h8M8 12h8M8 16h5" /></svg></span>
+                  <span><strong>立即备份数据库</strong><small>生成一份可还原的 SQL 快照</small></span>
+                  <svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+                </button>
+                <button class="quick-row" id="btnQuickFolder">
+                  <span class="quick-icon"><svg viewBox="0 0 24 24"><path d="M3 7h7l2 2h9v10H3z" /></svg></span>
+                  <span><strong>打开备份目录</strong><small>查看历史备份与安全快照</small></span>
+                  <svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+                </button>
+                <button class="quick-row" id="btnQuickLogs">
+                  <span class="quick-icon"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z" /><path d="M8 8h8M8 12h8" /></svg></span>
+                  <span><strong>查看运行日志</strong><small>API、MySQL 与隧道输出</small></span>
+                  <svg class="chev" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6" /></svg>
+                </button>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel log-preview">
+            <div class="panel-head">
+              <div><span class="panel-kicker">ACTIVITY</span><h2>最近活动</h2></div>
+              <button class="link-btn" id="btnPreviewLogs">全部日志</button>
+            </div>
+            <pre id="activityLog">等待服务操作…</pre>
+          </section>
+        </section>
+
+        <section class="view" data-panel="connection">
+          <div class="page-head">
+            <div><span class="eyebrow">NETWORK & CONNECTION</span><h1>连接设置</h1><p>修改 API 监听端口、局域网开放范围与公网隧道。保存后按提示重启服务生效。</p></div>
+            <span class="page-tag">配置变更需重启</span>
+          </div>
+          <form class="panel form-panel" id="connectionForm">
+            <div class="form-section">
+              <div class="form-section-head"><h2>API 入口</h2><p>后台与手机 H5 都通过这个端口访问。</p></div>
+              <div class="form-grid">
+                <label class="field"><span>监听端口</span><input id="apiPort" type="number" min="1024" max="65535" required /><small>建议保持 3000；改变后旧地址立即失效。</small></label>
+                <label class="field"><span>监听地址</span><select id="apiHost"><option value="0.0.0.0">0.0.0.0 · 允许局域网访问</option><option value="127.0.0.1">127.0.0.1 · 仅本机访问</option></select><small>手机与电脑在同一 Wi-Fi 时选择 0.0.0.0。</small></label>
+              </div>
+              <div class="form-info" id="networkPreview">—</div>
+            </div>
+            <div class="form-section">
+              <div class="form-section-head"><h2>公网隧道</h2><p>用于客户异地访问。临时隧道地址每次启动都会变化。</p></div>
+              <label class="switch-row">
+                <span><strong>启用 Cloudflare 隧道</strong><small>启动全部服务时自动拉起</small></span>
+                <input id="tunnelEnabled" type="checkbox" /><i class="switch"></i>
+              </label>
+              <label class="field"><span>隧道程序</span><input id="tunnelBinary" type="text" readonly /><small>默认使用运行目录中的 cloudflared2.exe。</small></label>
+            </div>
+            <div class="form-section">
+              <div class="form-section-head"><h2>数据库连接</h2><p>仅本机使用。密码使用 Windows 凭据加密保存，不会回显。</p></div>
+              <div class="form-grid">
+                <label class="field"><span>MySQL 地址</span><input id="mysqlHost" type="text" /></label>
+                <label class="field"><span>MySQL 端口</span><input id="mysqlPort" type="number" min="1" max="65535" /></label>
+                <label class="field"><span>用户名</span><input id="mysqlUser" type="text" /></label>
+                <label class="field"><span>密码</span><input id="mysqlPassword" type="password" autocomplete="new-password" placeholder="已保存，留空表示不修改" /></label>
+              </div>
+              <div class="form-info">数据库名：<strong id="mysqlDatabase">—</strong> · 修改数据库端口后必须重启 MySQL 与 API。</div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-secondary" type="button" id="btnConnectionReset">撤销修改</button>
+              <button class="btn btn-secondary" type="submit">仅保存</button>
+              <button class="btn btn-primary" type="button" id="btnConnectionSaveRestart">保存并重启服务</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="view" data-panel="backup">
+          <div class="page-head">
+            <div><span class="eyebrow">BACKUP & RESTORE</span><h1>备份与还原</h1><p>备份文件保存在本机运行目录，还原前自动再做一份安全快照。</p></div>
+            <span class="page-tag page-tag-warn">还原会覆盖当前数据</span>
+          </div>
+
+          <form class="panel form-panel compact" id="backupForm">
+            <div class="form-section-head"><h2>备份策略</h2><p>手动备份与还原；自动备份可后续接入计划任务。</p></div>
+            <div class="form-grid">
+              <label class="field field-wide"><span>备份目录</span><div class="input-row"><input id="backupDir" type="text" readonly /><button class="btn btn-small" type="button" id="btnChooseBackupDir">选择目录</button></div></label>
+              <label class="field"><span>保留份数</span><input id="backupKeep" type="number" min="1" max="60" /><small>超出后自动清理最旧的普通备份。</small></label>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-secondary" type="button" id="btnOpenBackupDir">打开目录</button>
+              <button class="btn btn-secondary" type="submit">保存策略</button>
+              <button class="btn btn-primary" type="button" id="btnBackupNow">立即备份</button>
+            </div>
+          </form>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div><span class="panel-kicker">SNAPSHOTS</span><h2>备份文件</h2></div>
+              <button class="link-btn" id="btnRefreshBackups">刷新列表</button>
+            </div>
+            <div class="backup-list" id="backupList"><div class="empty">正在读取备份…</div></div>
+          </section>
+        </section>
+
+        <section class="view" data-panel="logs">
+          <div class="page-head">
+            <div><span class="eyebrow">RUNTIME LOGS</span><h1>运行日志</h1><p>启动器捕获 API、MySQL 与隧道的标准输出和错误输出。</p></div>
+            <span class="page-tag">最近 200 行</span>
+          </div>
+          <section class="panel log-panel">
+            <div class="log-toolbar">
+              <div class="tabs" id="logTabs">
+                <button class="tab is-active" data-log="api">API</button>
+                <button class="tab" data-log="mysql">MySQL</button>
+                <button class="tab" data-log="tunnel">隧道</button>
+              </div>
+              <div class="log-actions">
+                <button class="btn btn-small" id="btnRefreshLog">刷新</button>
+                <button class="btn btn-small" id="btnOpenLog">打开日志文件</button>
+              </div>
+            </div>
+            <pre class="log-view" id="logView">等待日志…</pre>
+          </section>
+        </section>
+
+        <section class="view" data-panel="settings">
+          <div class="page-head">
+            <div><span class="eyebrow">LAUNCHER</span><h1>启动器设置</h1><p>控制启动器如何常驻与随系统启动。</p></div>
+            <span class="page-tag">v1.0.0</span>
+          </div>
+          <form class="panel form-panel" id="launcherForm">
+            <div class="form-section">
+              <div class="form-section-head"><h2>常驻行为</h2><p>推荐保持托盘常驻，服务独立运行。</p></div>
+              <label class="switch-row">
+                <span><strong>关闭窗口时最小化到托盘</strong><small>点击右上角关闭不会退出启动器。</small></span>
+                <input id="minimizeToTray" type="checkbox" /><i class="switch"></i>
+              </label>
+              <label class="switch-row">
+                <span><strong>随 Windows 登录启动</strong><small>登录后自动打开启动器并驻留托盘。</small></span>
+                <input id="autoStart" type="checkbox" /><i class="switch"></i>
+              </label>
+              <label class="switch-row">
+                <span><strong>启动时自动拉起全部服务</strong><small>适合专用业务机；普通电脑建议手动启动。</small></span>
+                <input id="startOnLaunch" type="checkbox" /><i class="switch"></i>
+              </label>
+            </div>
+            <div class="form-section">
+              <div class="form-section-head"><h2>运行目录</h2><p>启动器会从项目目录读取 API 构建产物与运行配置。</p></div>
+              <div class="form-grid">
+                <label class="field field-wide"><span>项目目录</span><input id="projectRoot" type="text" readonly /></label>
+                <label class="field field-wide"><span>运行目录</span><input id="runtimeRoot" type="text" readonly /></label>
+              </div>
+              <div class="form-info">如果目录迁移，请重新安装启动器或在配置文件 <code>launcher-config.json</code> 中调整。</div>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-danger-ghost" type="button" id="btnQuitLauncher">退出启动器（保留服务）</button>
+              <button class="btn btn-danger" type="button" id="btnQuitAndStop">退出并停止全部服务</button>
+              <button class="btn btn-primary" type="submit">保存设置</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast-stack" id="toastStack"></div>
+    <div class="busy-overlay" id="busyOverlay" aria-hidden="true">
+      <div class="busy-card"><span class="spinner"></span><strong id="busyText">正在执行…</strong><small>请勿关闭启动器</small></div>
+    </div>
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <div class="modal">
+        <div class="modal-icon" id="modalIcon">!</div>
+        <h3 id="modalTitle">确认操作</h3>
+        <p id="modalText"></p>
+        <div class="modal-actions">
+          <button class="btn btn-secondary" id="modalCancel">取消</button>
+          <button class="btn btn-danger" id="modalConfirm">确认</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

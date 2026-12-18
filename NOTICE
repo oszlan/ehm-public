@@ -1,0 +1,31 @@
+EquipHire Management (EHM)
+Copyright (C) 2026 EquipHire Management Contributors
+
+1. 代码许可
+
+   本项目源码（除下文单独声明的部分外）依据 GNU Affero General Public
+   License version 3.0-only（AGPL-3.0-only）授权使用，许可全文见仓库根目录
+   `LICENSE`。完整协议文本亦可参见：
+   https://www.gnu.org/licenses/agpl-3.0.txt
+
+   除 AGPL 开源条款外，项目提供商业授权双轨方案：需要在不适用 AGPL 条款
+   （如闭源分发、SaaS 衍生产品、去除网络源码披露义务等）场景下使用本项目
+   的主体，可另行与版权方洽谈商业授权。
+
+2. 文档与数据
+
+   - `docs/` 下的项目文档依据 Creative Commons Attribution 4.0 International
+     （CC BY 4.0）授权：https://creativecommons.org/licenses/by/4.0/
+   - 演示种子数据（`apps/api/prisma/seed*.ts` 中的示例客户、设备、矿区、单据等）
+     依 CC0 1.0 Public Domain Dedication 放弃著作权，供自由复用：
+     https://creativecommons.org/publicdomain/zero/1.0/
+
+3. 商标与品牌
+
+   “EquipHire Management”、“EHM” 及相关名称、标识、Logo 不属于上述开源
+   授权范围，版权方保留全部权利；未经书面许可，不得以可能造成混淆的方式
+   使用本项目的名称、标识或 Logo 发布衍生版本。
+
+4. 第三方组件
+
+   本项目分发的第三方开源依赖及其许可分类见 `THIRD-PARTY-NOTICES.md`。

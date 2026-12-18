@@ -1,0 +1,22 @@
+node_modules/
+dist/
+coverage/
+.runtime/
+*.log
+*.tsbuildinfo
+
+# 环境与密钥：只保留模板
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# 运行期产物
+apps/api/uploads/
+apps/api/data/
+apps/api/backup/
+apps/launcher/release/
+.DS_Store

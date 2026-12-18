@@ -1,0 +1,362 @@
+/* ============================================================
+   EquipHire Design Tokens · v2
+   两套内置主题：工业深色黄黑 / 科技浅色蓝绿。
+   组件只允许引用令牌，不允许写死颜色、圆角、阴影、间距。
+   ============================================================ */
+
+:root {
+  --font-sans: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+  --font-mono: 'SFMono-Regular', 'JetBrains Mono', Consolas, monospace;
+  --font-family-mono: var(--font-mono);
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-bold: 700;
+
+  --font-size-xs: 12px;
+  --font-size-sm: 13px;
+  --font-size-base: 14px;
+  --font-size-lg: 16px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 26px;
+  --font-size-metric: 30px;
+  --line-height-tight: 1.2;
+  --line-height-snug: 1.35;
+  --line-height-base: 1.6;
+  --line-height-relaxed: 1.75;
+  --tracking-tight: -0.3px;
+  --tracking-metric: -0.5px;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+
+  --page-padding: 28px;
+  --page-gap: 18px;
+  --card-padding: 22px;
+  --card-gap: 18px;
+  --form-gap: 16px;
+
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  --motion-base: 200ms ease;
+  --motion-opacity-fast: 120ms ease;
+  --opacity-line-strong: 0.22;
+  --opacity-line: 0.14;
+  --opacity-line-soft: 0.09;
+
+  --sidebar-width: 252px;
+  --sidebar-width-collapsed: 76px;
+  --header-height: 64px;
+  --page-max-width: 1520px;
+  --control-height: 36px;
+  --table-head-height: 44px;
+  --row-height: 48px;
+
+  /* 结构尺寸刻度：组件内禁止直接写 px，统一引用 dimension 令牌 */
+  --dimension-420: 420px;
+  --dimension-460: 460px;
+  --dimension-480: 480px;
+  --dimension-520: 520px;
+  --dimension-600: 600px;
+  --dimension-620: 620px;
+  --dimension-700: 700px;
+  --dimension-720: 720px;
+  --dimension-760: 760px;
+  --dimension-860: 860px;
+  --dimension-960: 960px;
+  --dimension-1000: 1000px;
+  --dimension-210: 210px;
+  --dimension-250: 250px;
+  --dimension-280: 280px;
+  --dimension-300: 300px;
+  --dimension-0-5: 0.5px;
+  --dimension-1: 1px;
+  --dimension-1-6: 1.6px;
+  --dimension-2: 2px;
+  --dimension-3: 3px;
+  --dimension-4: 4px;
+  --dimension-5: 5px;
+  --dimension-6: 6px;
+  --dimension-7: 7px;
+  --dimension-8: 8px;
+  --dimension-9: 9px;
+  --dimension-10: 10px;
+  --dimension-10-5: 10.5px;
+  --dimension-11: 11px;
+  --dimension-12: 12px;
+  --dimension-12-5: 12.5px;
+  --dimension-13: 13px;
+  --dimension-14: 14px;
+  --dimension-15: 15px;
+  --dimension-16: 16px;
+  --dimension-17: 17px;
+  --dimension-18: 18px;
+  --dimension-20: 20px;
+  --dimension-21: 21px;
+  --dimension-22: 22px;
+  --dimension-24: 24px;
+  --dimension-26: 26px;
+  --dimension-28: 28px;
+  --dimension-30: 30px;
+  --dimension-32: 32px;
+  --dimension-36: 36px;
+  --dimension-38: 38px;
+  --dimension-40: 40px;
+  --dimension-44: 44px;
+  --dimension-48: 48px;
+  --dimension-52: 52px;
+  --dimension-56: 56px;
+  --dimension-60: 60px;
+  --dimension-64: 64px;
+  --dimension-70: 70px;
+  --dimension-72: 72px;
+  --dimension-76: 76px;
+  --dimension-78: 78px;
+  --dimension-80: 80px;
+  --dimension-84: 84px;
+  --dimension-86: 86px;
+  --dimension-88: 88px;
+  --dimension-90: 90px;
+  --dimension-92: 92px;
+  --dimension-96: 96px;
+  --dimension-100: 100px;
+  --dimension-104: 104px;
+  --dimension-105: 105px;
+  --dimension-108: 108px;
+  --dimension-110: 110px;
+  --dimension-118: 118px;
+  --dimension-120: 120px;
+  --dimension-122: 122px;
+  --dimension-132: 132px;
+  --dimension-126: 126px;
+  --dimension-128: 128px;
+  --dimension-130: 130px;
+  --dimension-136: 136px;
+  --dimension-140: 140px;
+  --dimension-148: 148px;
+  --dimension-150: 150px;
+  --dimension-160: 160px;
+  --dimension-168: 168px;
+  --dimension-170: 170px;
+  --dimension-176: 176px;
+  --dimension-180: 180px;
+  --dimension-190: 190px;
+  --dimension-200: 200px;
+  --dimension-208: 208px;
+  --dimension-220: 220px;
+  --dimension-224: 224px;
+  --dimension-230: 230px;
+  --dimension-240: 240px;
+  --dimension-260: 260px;
+  --dimension-270: 270px;
+  --dimension-290: 290px;
+  --dimension-320: 320px;
+  --dimension-330: 330px;
+  --dimension-340: 340px;
+  --dimension-470: 470px;
+  --dimension-500: 500px;
+  --dimension-540: 540px;
+  --dimension-560: 560px;
+  --dimension-640: 640px;
+  --dimension-680: 680px;
+  --dimension-820: 820px;
+  --dimension-900: 900px;
+  --dimension-1620: 1620px;
+}
+
+/* 主题 A：工业深色 · 黄黑 */
+html[data-theme='industrial'] {
+  color-scheme: dark;
+  --opacity-empty: 0.28;
+  --color-brand-950: #0b0d0f;
+  --color-brand-900: #121417;
+  --color-brand-800: #1a1d22;
+  --color-brand-700: #242830;
+  --color-brand-600: #303641;
+
+  --color-accent: #d4a520;
+  --color-accent-strong: #e5b93a;
+  --color-accent-contrast: #171717;
+  --color-accent-soft: rgba(212, 165, 32, 0.14);
+  --color-accent-overlay: rgba(212, 165, 32, 0.18);
+  --color-status-inuse: #36b37e;
+
+  --color-bg: #121417;
+  --color-surface: #20242b;
+  --color-surface-muted: #1a1d22;
+  --color-surface-hover: #262b33;
+  --color-surface-elevated: #262b33;
+  --color-header: rgba(32, 36, 43, 0.88);
+
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-tertiary: #94a3b8;
+  --color-text-inverse: #ffffff;
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-strong: rgba(255, 255, 255, 0.16);
+
+  --color-success: #36b37e;
+  --color-warning: #ffab00;
+  --color-danger: #ff5630;
+  --color-info: #7b9acc;
+  --color-success-soft: rgba(54, 179, 126, 0.14);
+  --color-warning-soft: rgba(255, 171, 0, 0.14);
+  --color-danger-soft: rgba(255, 86, 48, 0.14);
+  --color-info-soft: rgba(123, 154, 204, 0.14);
+
+  --color-sidebar: #1a1d22;
+  --color-sidebar-elevated: #20242b;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.05);
+  --color-sidebar-active: rgba(212, 165, 32, 0.12);
+  --color-sidebar-text: #cbd5e1;
+  --color-sidebar-strong: #f8fafc;
+  --color-sidebar-muted: #94a3b8;
+  --color-sidebar-active-text: #f5c84a;
+  --color-sidebar-border: rgba(255, 255, 255, 0.06);
+  --color-avatar-bg: #2b313b;
+  --color-avatar-text: #f8fafc;
+
+  --color-table-head: #1a1d22;
+  --color-table-row-hover: rgba(212, 165, 32, 0.06);
+  --color-input-bg: #1a1d22;
+  --color-input-border: rgba(255, 255, 255, 0.12);
+
+  --color-chart-1: #d4a520;
+  --color-chart-2: #7b9acc;
+  --color-chart-3: #36b37e;
+  --color-chart-4: #4b5563;
+  --color-chart-grid: rgba(255, 255, 255, 0.06);
+  --color-chart-axis: #94a3b8;
+  --color-chart-line: rgba(255, 255, 255, 0.1);
+  --color-designer-grid: rgba(255, 255, 255, 0.08);
+  --color-designer-edge: #5b6675;
+
+  --color-preview-surface: #20242b;
+  --color-preview-overlay: rgba(255, 255, 255, 0.14);
+  --color-login-overlay: rgba(11, 13, 15, 0.84);
+  --color-login-text: #f8fafc;
+  --color-login-muted: #94a3b8;
+  --color-login-border: rgba(255, 255, 255, 0.14);
+  --color-login-accent: #f5c84a;
+  --color-scrollbar: #3a424e;
+  --color-mask: rgba(0, 0, 0, 0.55);
+
+  --shadow-xs: 0 2px 8px rgba(212, 165, 32, 0.07);
+  --shadow-sm: 0 2px 8px rgba(212, 165, 32, 0.07);
+  --shadow-md: 0 4px 16px rgba(212, 165, 32, 0.11);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-inset: none;
+  --shadow-focus: 0 0 0 3px rgba(212, 165, 32, 0.2);
+}
+
+/* 主题 B：科技浅色 · 蓝绿 */
+html[data-theme='tech'] {
+  color-scheme: light;
+  --opacity-empty: 0.6;
+  --color-brand-950: #0b2a6b;
+  --color-brand-900: #1746b8;
+  --color-brand-800: #2c63f0;
+  --color-brand-700: #407bff;
+  --color-brand-600: #6b9bff;
+
+  --color-accent: #407bff;
+  --color-accent-strong: #2c63f0;
+  --color-accent-contrast: #ffffff;
+  --color-accent-soft: rgba(64, 123, 255, 0.08);
+  --color-accent-overlay: rgba(64, 123, 255, 0.14);
+  --color-status-inuse: #407bff;
+
+  --color-bg: #f5f7fc;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-surface-hover: #f2f6ff;
+  --color-surface-elevated: #ffffff;
+  --color-header: rgba(255, 255, 255, 0.9);
+
+  --color-text-primary: #101828;
+  --color-text-secondary: #344054;
+  --color-text-tertiary: #667085;
+
+  --color-text-inverse: #ffffff;
+
+  --color-border: #eaecf0;
+  --color-border-strong: #d0d5dd;
+
+  --color-success: #36b37e;
+  --color-warning: #ffab00;
+  --color-danger: #ff5630;
+  --color-info: #2e90fa;
+  --color-success-soft: rgba(54, 179, 126, 0.1);
+  --color-warning-soft: rgba(255, 171, 0, 0.12);
+  --color-danger-soft: rgba(255, 86, 48, 0.1);
+  --color-info-soft: rgba(46, 144, 250, 0.1);
+
+  --color-sidebar: #ffffff;
+  --color-sidebar-elevated: #f8fafc;
+  --color-sidebar-hover: #f5f8ff;
+  --color-sidebar-active: #eef4ff;
+  --color-sidebar-text: #344054;
+  --color-sidebar-strong: #101828;
+  --color-sidebar-muted: #667085;
+  --color-sidebar-active-text: #407bff;
+  --color-sidebar-border: #eaecf0;
+  --color-avatar-bg: #eaf1ff;
+  --color-avatar-text: #1746b8;
+
+  --color-table-head: #f8fafc;
+  --color-table-row-hover: #f5f8ff;
+  --color-input-bg: #ffffff;
+  --color-input-border: #d0d5dd;
+
+  --color-chart-1: #407bff;
+  --color-chart-2: #36b37e;
+  --color-chart-3: #7b9cff;
+  --color-chart-4: #98a2b3;
+  --color-chart-grid: #eaecf0;
+  --color-chart-axis: #667085;
+  --color-chart-line: #eaecf0;
+  --color-designer-grid: #e7edf7;
+  --color-designer-edge: #98a2b3;
+
+  --color-preview-surface: #ffffff;
+  --color-preview-overlay: rgba(16, 24, 40, 0.1);
+  --color-login-overlay: rgba(11, 42, 107, 0.72);
+  --color-login-text: #ffffff;
+  --color-login-muted: #c7d7fe;
+  --color-login-border: rgba(255, 255, 255, 0.22);
+  --color-login-accent: #bfd3ff;
+  --color-scrollbar: #c4cbd8;
+  --color-mask: rgba(16, 24, 40, 0.45);
+
+  --shadow-xs: 0 2px 8px rgba(64, 123, 255, 0.08);
+  --shadow-sm: 0 2px 8px rgba(64, 123, 255, 0.08);
+  --shadow-md: 0 4px 16px rgba(64, 123, 255, 0.12);
+  --shadow-lg: 0 8px 24px rgba(64, 123, 255, 0.15);
+  --shadow-inset: none;
+  --shadow-focus: 0 0 0 3px rgba(64, 123, 255, 0.18);
+}
+
+html[data-density='compact'] {
+  --control-height: 32px;
+  --row-height: 40px;
+  --page-gap: var(--space-4);
+}
+
+/* 兼容原有语义别名 */
+:root {
+  --color-primary: var(--color-accent);
+}
